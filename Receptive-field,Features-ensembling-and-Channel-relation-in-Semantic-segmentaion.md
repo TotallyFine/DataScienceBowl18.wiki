@@ -103,7 +103,7 @@ Mutil_resolution Fusion
 ### 通道关联性 SE-Net
 卷积神经使用局部感受域的思想融合空间信息和通道信息来提取包含信息的特征，有很多的工作聚焦于感受野、不同层次的特征融合。SE-Net关注特征的通道维度，对通道间的依赖关系进行建模，可以对特征逐通道调整，可以自适应调整各通道的特征响应值。
 
-![seblock](https://github.com/TotallyFine/DataScienceBowl18/blob/master/data/pic/senet.png?raw=true)
+![seblock](https://github.com/TotallyFine/DataScienceBowl18/blob/master/data/pic/seblock.png?raw=true)
 
 SE Block的操作如下：
  - squeeze操作，将各通道的全局空间特征作为该通道的表示，形成一个通道描述符，使用全局平均池化来生成各通道的统计量。
