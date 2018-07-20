@@ -1,10 +1,17 @@
 ## 语义分割(semantic segmentaion)的感受域、特征整合、通道关联性
 
 ### 感受域 (receptive field) 
-在卷积神经网络CNN中，决定某一层输出结果中一个元素所对应的输入层的区域的大小，被称作感受野(也称感受域 receptive field)，这里是输入的panel而不是对应的原图的区域。
+在卷积神经网络CNN中，决定某一层输出结果中一个元素所对应的输入层的区域的大小，也即卷积核的大小，被称作感受野(也称感受域 receptive field)，这里是输入的panel而不是对应的原图的区域。
 
-目前流行的物体识别方法都是围绕感受域来做文章的，如SSD Faster RCNN。如果feature map较小的话经过几次的卷积，那么后面的feature map上的一个元素的感受域很可能已经比前面的feature map的整个都大。
+目前流行的物体识别方法都是围绕感受域来做文章的，如SSD Faster RCNN。如果feature map较小的话经过几次的卷积，那么后面的feature map上的一个元素的感受域很可能已经比前面的feature map大。
 
+大的卷积核有着较大的感受域，但是其参数较多，小的卷积核可以有效地降低参数个数，但是其感受域较小。很多的网络第一个卷积层使用的都是7X7的卷积核心，stride=2，padding=3，channel=64.
+
+这里再附上经过卷积后的feature map的尺寸公式：
+```
+⌊(H + 2*padding - dilation(kernel_size - 1) - 1) / 2 + 1⌋ 
+```
+⌊⌋为向下取整符号
 ![receptivefield](https://github.com/TotallyFine/DataScienceBowl18/blob/master/data/pic/receptive_field.png?raw=true)
 
 #### 空洞卷积
